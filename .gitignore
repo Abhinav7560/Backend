@@ -1,0 +1,27 @@
+# Compiled class files
+target/
+*.class
+
+# Logs
+*.log
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# IntelliJ IDEA
+*.iml
+.idea/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Maven
+.mvn/
+!mvnw
+!mvnw.cmd
+
+# Credentials
+application.properties
