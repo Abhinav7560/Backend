@@ -44,3 +44,22 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: deepakranjha7/backend-app:latest
+
+      # Deploy to EC2
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v0.1.10
+        continue-on-error: true
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            docker rm -f backend || true
+            docker pull deepakranjha7/backend-app:latest
+            docker run -d --name backend -p 8080:8080 deepakranjha7/backend-app:latest
+            sudo systemctl restart nginx
+
+      # Notify if EC2 unreachable
+      - name: Notify if EC2 unreachable
+        if: failure()
+        run: echo "⚠️ Deployment failed — EC2 might be offline or unreachable."
