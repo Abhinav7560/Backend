@@ -8,6 +8,6 @@ public class HelloController {
 
   @GetMapping("/hello")
   public String hello() {
-    return "Hello from backend!";
+    return "Hello from backend on EC2!";
   }
 }
