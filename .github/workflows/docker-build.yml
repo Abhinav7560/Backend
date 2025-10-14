@@ -43,7 +43,7 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: deepakranjha7/backend-app:latest
+          tags: abhinav158/backend-app:latest
 
       # Deploy to EC2
       - name: Deploy to EC2
@@ -55,8 +55,8 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             docker rm -f backend || true
-            docker pull deepakranjha7/backend-app:latest
-            docker run -d --name backend -p 8080:8080 deepakranjha7/backend-app:latest
+            docker pull abhinav158/backend-app:latest
+            docker run -d --name backend -p 8080:8080 abhinav158/backend-app:latest
             sudo systemctl restart nginx
 
       # Notify if EC2 unreachable
